@@ -1,0 +1,41 @@
+release:
+  name: aml-v2-ecs2-arm
+  ga_tag: v2-ecs2-arm-ga-20260817
+  source_repo: git@github.com:wuziqiang1985/rule_engine_v2.git
+  source_baseline: v2-cvm3-8080-sync-20260817
+  package_profile: full-v0-compatibility
+
+services:
+  core:
+    - name: ras-center
+      port: 8761
+    - name: ras-auth
+      port: 8777
+    - name: ras-admin
+      port: 8762
+    - name: ras-model
+      port: 8703
+    - name: ras-alert
+      port: 8701
+    - name: ras-investigation
+      port: 8702
+  optional_compatibility:
+    - name: aml-common
+      port: 8710
+    - name: aml-cdd
+      port: 8711
+    - name: aml-core
+      port: 8712
+  deferred:
+    - ras-config
+    - ras-gate
+    - ras-sysauth
+    - ras-mail
+
+artifacts:
+  include_large_payloads_in_git: false
+  backend_jars_expected: 9
+  vue_dist_expected: true
+  portal_expected: true
+  database_dump_expected: true
+

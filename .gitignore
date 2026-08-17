@@ -1,0 +1,14 @@
+# Runtime and release payloads are transferred separately.
+/release/
+/packages/
+/db-dump/
+/logs/
+
+# Local secrets.
+*.env
+!config/*.env.example
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+
